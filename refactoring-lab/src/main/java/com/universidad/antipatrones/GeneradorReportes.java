@@ -1,16 +1,17 @@
 package com.universidad.antipatrones;
 
-public class GeneradorReportes {
-    private final CatalogoLibros catalogo;
-    private final RegistroSocios registro;
-    private final ServicioPrestamos prestamos;
+public class GeneradorReportes implements ReportesService {
+    private final CatalogoLibrosService catalogo;
+    private final RegistroSociosService registro;
+    private final PrestamosService prestamos;
 
-    public GeneradorReportes(CatalogoLibros catalogo, RegistroSocios registro, ServicioPrestamos prestamos) {
+    public GeneradorReportes(CatalogoLibrosService catalogo, RegistroSociosService registro, PrestamosService prestamos) {
         this.catalogo = catalogo;
         this.registro = registro;
         this.prestamos = prestamos;
     }
 
+    @Override
     public void imprimirReporteCompleto() {
         System.out.println("=== REPORTE BIBLIOTECA ===");
         System.out.println("Libros registrados : " + catalogo.totalLibros());

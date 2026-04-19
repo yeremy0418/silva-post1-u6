@@ -2,10 +2,10 @@ package com.universidad.antipatrones;
 
 public class Main {
     public static void main(String[] args) {
-        CatalogoLibros catalogo = new CatalogoLibros();
-        RegistroSocios registro = new RegistroSocios();
-        ServicioPrestamos prestamos = new ServicioPrestamos(catalogo, registro);
-        GeneradorReportes reportes = new GeneradorReportes(catalogo, registro, prestamos);
+        CatalogoLibrosService catalogo = new CatalogoLibros();
+        RegistroSociosService registro = new RegistroSocios();
+        PrestamosService prestamos = new ServicioPrestamos(catalogo, registro);
+        ReportesService reportes = new GeneradorReportes(catalogo, registro, prestamos);
 
         catalogo.agregar(new Libro("L01", "Clean Code", "Robert Martin"));
         catalogo.agregar(new Libro("L02", "Design Patterns", "Gang of Four"));

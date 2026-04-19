@@ -1,5 +1,6 @@
 package com.universidad.antipatrones;
 
+import java.util.List;
 import java.util.Optional;
 
 /*
@@ -10,10 +11,10 @@ import java.util.Optional;
  * - Responsabilidad 4: Generacion de reportes del sistema
  */
 public class GestorBiblioteca {
-    private final CatalogoLibros catalogo;
-    private final RegistroSocios registro;
-    private final ServicioPrestamos prestamos;
-    private final GeneradorReportes reportes;
+    private final CatalogoLibrosService catalogo;
+    private final RegistroSociosService registro;
+    private final PrestamosService prestamos;
+    private final ReportesService reportes;
 
     public GestorBiblioteca() {
         this.catalogo = new CatalogoLibros();
@@ -31,7 +32,7 @@ public class GestorBiblioteca {
         return catalogo.buscarPorId(id);
     }
 
-    public java.util.List<Libro> listarLibrosDisponibles() {
+    public List<Libro> listarLibrosDisponibles() {
         return catalogo.listarDisponibles();
     }
 
